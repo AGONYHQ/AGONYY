@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { AgonyEmblem } from "@/components/agony-emblem";
+import logoAsset from "@/assets/agony-logo.jpg.asset.json";
+import bannerAsset from "@/assets/agony-team-wide.jpg.asset.json";
 
 const DISCORD_URL = "https://discord.gg/9tCTDyVk6c";
 
@@ -94,7 +95,13 @@ function Index() {
             aria-label="Team Agony home"
             className="flex items-center gap-3 text-[1.02rem] font-black tracking-[0.19em]"
           >
-            <AgonyEmblem className="size-[42px] shrink-0" />
+            <img
+              src={logoAsset.url}
+              alt=""
+              width={42}
+              height={42}
+              className="size-[42px] shrink-0 rounded-[10px] border border-border object-cover"
+            />
             <span>TEAM AGONY</span>
           </a>
           <nav
@@ -150,10 +157,13 @@ function Index() {
           <div className="hero-ring top-5 size-[460px]" />
           <div className="hero-ring hero-ring-outer -top-[50px] size-[600px]" />
           <div className={`${WRAP} relative z-10`}>
-            <AgonyEmblem
-              className="emblem-glow mx-auto h-auto w-[clamp(125px,18vw,190px)]"
-              label="Team Agony crown eye emblem"
-              filled
+            <img
+              src={logoAsset.url}
+              alt="Team Agony logo"
+              width={200}
+              height={200}
+              fetchPriority="high"
+              className="emblem-glow mx-auto aspect-square w-[clamp(125px,18vw,190px)] rounded-[28%] border border-brand-light/30 object-cover"
             />
             <p className="mb-1 mt-[22px] text-[0.72rem] font-extrabold uppercase tracking-[0.42em] text-brand-bright">
               Competitive Fortnite · Est. 2026
@@ -210,9 +220,14 @@ function Index() {
                 key={member.name}
                 className="bg-panel flex items-center gap-[18px] rounded-[13px] border border-border p-6 transition hover:-translate-y-1 hover:border-brand-soft/55 hover:shadow-[0_12px_35px_oklch(0_0_0/0.22)] md:block"
               >
-                <div className="bg-staff-icon grid size-[68px] shrink-0 place-items-center rounded-[15px] border border-brand-soft/25 md:mb-[18px] md:size-[76px]">
-                  <AgonyEmblem className="size-12 md:size-[54px]" tone="duo" />
-                </div>
+                <img
+                  src={logoAsset.url}
+                  alt=""
+                  width={76}
+                  height={76}
+                  loading="lazy"
+                  className="size-[68px] shrink-0 rounded-[15px] border border-brand-soft/25 object-cover md:mb-[18px] md:size-[76px]"
+                />
                 <div className="min-w-0">
                   <div className="text-[0.68rem] font-black uppercase tracking-[0.16em] text-brand-soft">
                     {member.role}
@@ -227,9 +242,16 @@ function Index() {
         </section>
 
         <section aria-label="Team banner" className={WRAP}>
-          <div className="bg-banner relative mt-3 overflow-hidden rounded-2xl border border-border px-[18px] py-[30px] text-center md:px-6 md:py-[38px]">
-            <div className="pointer-events-none absolute inset-2.5 rounded-[10px] border border-brand-light/10" />
-            <div className="relative">
+          <div className="bg-banner mt-3 overflow-hidden rounded-2xl border border-border text-center">
+            <img
+              src={bannerAsset.url}
+              alt="AGONYHQ team banner, est. 2026"
+              width={1080}
+              height={360}
+              loading="lazy"
+              className="aspect-[3/1] w-full border-b border-border object-cover"
+            />
+            <div className="px-[18px] py-[30px] md:px-6 md:py-[38px]">
               <div className={KICKER}>The squad</div>
               <h2 className="my-1 text-[clamp(1.8rem,5vw,3rem)] font-bold tracking-[0.04em]">
                 ONE TEAM. ONE MISSION.
@@ -250,7 +272,14 @@ function Index() {
         className="bg-footer border-t border-border pb-[30px] pt-[66px] text-center"
       >
         <div className={WRAP}>
-          <AgonyEmblem className="mx-auto size-[58px]" tone="duo" label="AGONY emblem" />
+          <img
+            src={logoAsset.url}
+            alt="AGONY logo"
+            width={58}
+            height={58}
+            loading="lazy"
+            className="mx-auto size-[58px] rounded-[14px] border border-border object-cover"
+          />
           <h2 className="mb-0.5 mt-3 text-[1.3rem] font-bold tracking-[0.22em]">JOIN THE AGONY</h2>
           <div className="text-[0.72rem] font-extrabold uppercase tracking-[0.3em] text-brand-soft">
             Follow our socials
