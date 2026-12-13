@@ -1,315 +1,96 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+from pathlib import Path
+from PIL import Image
+import re, zipfile, shutil
 
-import logoAsset from "@/assets/agony-logo.jpg.asset.json";
-import bannerAsset from "@/assets/agony-team-wide.jpg.asset.json";
+html_path = Path("/mnt/data/index (1)(1).html")
+logo_path = Path("/mnt/data/ALBpsMXv_200x200.webp")
+banner_path = Path("/mnt/data/1080x360.webp")
 
-const DISCORD_URL = "https://discord.gg/9tCTDyVk6c";
+for p in (html_path, logo_path, banner_path):
+    if not p.exists():
+        raise FileNotFoundError(p)
 
-const NAV_LINKS = [
-  { href: "#roster", label: "Roster" },
-  { href: "#staff", label: "Staff" },
-  { href: "#community", label: "Community" },
-];
+html = html_path.read_text(encoding="utf-8")
+out = Path("/mnt/data/team-agony-custom-brand")
+assets = out / "assets"
+assets.mkdir(parents=True, exist_ok=True)
+shutil.copy2(logo_path, assets / "agony-logo.webp")
+shutil.copy2(banner_path, assets / "agony-banner.webp")
 
-const STAFF = [
-  { role: "Founder", name: "Vyzno" },
-  { role: "Founder", name: "Alex" },
-  { role: "Team Managers", name: "𝚂𝚙𝚒𝚔𝚢𝚢, Apollo, Scar, hwip2" },
-];
+# Replace the inline vector marks with the user's actual logo image.
+html = re.sub(
+    r'<svg viewBox="0 0 100 100" role="img" aria-label="AGONY crown eye emblem">.*?</svg>',
+    '<img class="brand-logo" src="assets/agony-logo.webp" alt="AGONY logo">',
+    html,
+    count=1,
+    flags=re.S
+)
+html = re.sub(
+    r'<svg class="hero-logo" viewBox="0 0 200 200" role="img" aria-label="Team Agony crown eye emblem">.*?</svg>',
+    '<img class="hero-logo" src="assets/agony-logo.webp" alt="AGONY logo">',
+    html,
+    count=1,
+    flags=re.S
+)
+html = re.sub(
+    r'<svg class="community-logo" viewBox="0 0 100 100" role="img" aria-label="AGONY emblem">.*?</svg>',
+    '<img class="community-logo" src="assets/agony-logo.webp" alt="AGONY logo">',
+    html,
+    count=1,
+    flags=re.S
+)
 
-const SOCIALS = [
-  {
-    label: "Discord",
-    href: DISCORD_URL,
-    paths: [
-      "M20 5.3A18 18 0 0 0 15.6 4l-.6 1.2a16 16 0 0 0-6 0L8.4 4A18 18 0 0 0 4 5.3 19 19 0 0 0 .7 18a18 18 0 0 0 5.5 2.8l1.1-1.8a11 11 0 0 1-1.8-.9l.4-.3a13 13 0 0 0 12.2 0l.4.3-1.8.9 1.1 1.8a18 18 0 0 0 5.5-2.8A19 19 0 0 0 20 5.3ZM8.3 15.3c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.4 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z",
-    ],
-  },
-  {
-    label: "YouTube",
-    href: "https://www.youtube.com/@AgonyHQEsports",
-    paths: [
-      "M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.5 15.6V8.4L15.8 12Z",
-    ],
-  },
-  {
-    label: "TikTok",
-    href: "https://tiktok.com/@agonyesports2x",
-    paths: [
-      "M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.5V6.7A4.7 4.7 0 0 1 16.6 2Z",
-    ],
-  },
-  {
-    label: "X",
-    href: "https://x.com/TeamAgony__/",
-    paths: [
-      "M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9Zm-1.3 19.5h2L6.5 3.2H4.3Z",
-    ],
-  },
-  {
-    label: "Twitch",
-    href: "https://www.twitch.tv/agonyhqesports",
-    paths: [
-      "M6 0 1.7 4.3v15.4h5.2V24l4.3-4.3h3.4L22.3 12V0Zm14.6 11.1-3.4 3.4h-3.4l-3 3v-3H6.9V1.7h13.7Z",
-      "M11.6 4.7h1.7v5.1h-1.7zm4.7 0H18v5.1h-1.7z",
-    ],
-  },
-];
+# Replace the placeholder banner panel with the exact supplied banner image.
+html = re.sub(
+    r'<section class="wrap" aria-label="Team banner"><div class="banner">.*?</div></section>',
+    '<section class="wrap banner-image-section" aria-label="Official AGONYHQ banner"><img class="official-banner" src="assets/agony-banner.webp" alt="Official AGONYHQ banner with purple emblem and AGONYHQ wordmark"></section>',
+    html,
+    count=1,
+    flags=re.S
+)
 
-const TITLE = "TEAM AGONY | Esports";
-const DESCRIPTION =
-  "TEAM AGONY — competitive Fortnite esports. Five players, one lobby. Follow the team and join the community.";
+# Ensure actual image assets display at the intended sizes and aren't replaced by vector styling.
+html = html.replace(
+    '.brand svg{width:42px;height:42px}',
+    '.brand-logo{width:48px;height:48px;object-fit:contain;display:block;border-radius:50%;filter:drop-shadow(0 0 10px rgba(148,85,255,.42))}'
+)
+html = html.replace(
+    '.hero-logo{width:clamp(125px,18vw,190px);height:auto;filter:drop-shadow(0 0 34px rgba(148,85,255,.5))}',
+    '.hero-logo{display:block;width:clamp(145px,20vw,220px);height:auto;aspect-ratio:1;object-fit:contain;margin:0 auto;filter:drop-shadow(0 0 34px rgba(148,85,255,.5))}'
+)
+html = html.replace(
+    '.community-logo{width:58px;height:58px}',
+    '.community-logo{display:block;width:66px;height:66px;object-fit:contain;margin:0 auto;border-radius:50%;filter:drop-shadow(0 0 14px rgba(148,85,255,.4))}'
+)
+# Insert banner image styling into the existing stylesheet.
+html = html.replace(
+    '.banner{margin:12px auto 0;',
+    '.banner-image-section{padding-top:34px;padding-bottom:34px}.official-banner{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:16px;border:1px solid rgba(207,190,255,.22);box-shadow:0 16px 55px rgba(0,0,0,.35)}.banner{margin:12px auto 0;'
+)
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: "Five players. One lobby. Welcome to AGONY." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://teamagony.com" }],
-  }),
-  component: Index,
-});
+# The banner asset is 1080x360; keep it responsive and visible on mobile.
+html = html.replace(
+    '.banner{padding:30px 18px}',
+    '.banner{padding:30px 18px}.official-banner{aspect-ratio:3/1;border-radius:10px}'
+)
 
-const WRAP = "mx-auto w-[min(1160px,calc(100%-40px))]";
-const CTA =
-  "bg-cta inline-flex items-center justify-center rounded-[7px] px-5 py-3 text-[0.9rem] font-extrabold text-primary-foreground transition hover:-translate-y-0.5 hover:brightness-110";
-const KICKER = "text-[0.72rem] font-extrabold uppercase tracking-[0.3em] text-brand-soft";
+(out / "index.html").write_text(html, encoding="utf-8")
+(out / "README.txt").write_text(
+    "TEAM AGONY custom-branded website\n\n"
+    "Your supplied logo is used in the navigation, homepage hero, and footer.\n"
+    "Your supplied 1080x360 banner is shown as a full-width responsive banner image.\n\n"
+    "To preview, open index.html in a browser. Keep the assets folder beside index.html.\n"
+    "To publish, upload the entire folder contents to your web host.\n",
+    encoding="utf-8"
+)
 
-function Index() {
-  const [menuOpen, setMenuOpen] = useState(false);
+zip_path = Path("/mnt/data/team-agony-custom-brand.zip")
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+    for p in out.rglob("*"):
+        if p.is_file():
+            zf.write(p, p.relative_to(out.parent))
 
-  return (
-    <div id="top" className="min-h-screen bg-background text-foreground">
-      <header className="bg-topbar sticky top-0 z-20 border-b border-border">
-        <div className={`${WRAP} flex h-[68px] items-center justify-between gap-6 md:h-[76px]`}>
-          <a
-            href="#top"
-            aria-label="Team Agony home"
-            className="flex items-center gap-3 text-[1.02rem] font-black tracking-[0.19em]"
-          >
-            <img
-              src={logoAsset.url}
-              alt=""
-              width={42}
-              height={42}
-              className="size-[42px] shrink-0 rounded-[10px] border border-border object-cover"
-            />
-            <span>TEAM AGONY</span>
-          </a>
-          <nav
-            aria-label="Main navigation"
-            className="hidden items-center gap-8 text-[0.9rem] font-semibold text-nav-foreground md:flex"
-          >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="transition-colors hover:text-foreground"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a className={CTA} href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
-              Join Discord
-            </a>
-          </nav>
-          <button
-            type="button"
-            className="rounded-[7px] border border-border px-[13px] py-[9px] md:hidden"
-            aria-expanded={menuOpen}
-            aria-controls="mobileLinks"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            Menu
-          </button>
-        </div>
-        <nav
-          id="mobileLinks"
-          aria-label="Mobile navigation"
-          className={`${menuOpen ? "flex" : "hidden"} flex-col gap-3.5 px-5 pb-[18px] text-[0.92rem] text-nav-foreground md:hidden`}
-        >
-          {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
-              {link.label}
-            </a>
-          ))}
-          <a
-            href={DISCORD_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMenuOpen(false)}
-          >
-            Join Discord ↗
-          </a>
-        </nav>
-      </header>
-
-      <main>
-        <section className="bg-hero relative overflow-hidden px-0 py-20 text-center md:pb-28 md:pt-[104px]">
-          <div className="hero-ring top-5 size-[460px]" />
-          <div className="hero-ring hero-ring-outer -top-[50px] size-[600px]" />
-          <div className={`${WRAP} relative z-10`}>
-            <img
-              src={logoAsset.url}
-              alt="Team Agony logo"
-              width={200}
-              height={200}
-              fetchPriority="high"
-              className="emblem-glow mx-auto aspect-square w-[clamp(125px,18vw,190px)] rounded-[28%] border border-brand-light/30 object-cover"
-            />
-            <p className="mb-1 mt-[22px] text-[0.72rem] font-extrabold uppercase tracking-[0.42em] text-brand-bright">
-              Competitive Fortnite · Est. 2026
-            </p>
-            <h1 className="text-title-gradient text-[clamp(4rem,11vw,8rem)] font-black leading-none tracking-[-0.065em]">
-              AGONY
-            </h1>
-            <p className="mx-auto mb-[30px] mt-[22px] max-w-[610px] text-base text-copy md:text-[1.08rem]">
-              Five players. One lobby. We drop, we rotate, we hold the endgame. Welcome to TEAM
-              AGONY.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <a className={CTA} href="#roster">
-                Meet the Roster
-              </a>
-              <a
-                className="inline-flex items-center justify-center rounded-[7px] border border-brand-light/30 px-[19px] py-[11px] text-[0.9rem] font-bold text-brand-pale transition-colors hover:bg-primary/10"
-                href={DISCORD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Join the Community ↗
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section id="roster" className={`${WRAP} py-[65px] md:py-[82px]`}>
-          <div className={KICKER}>Fortnite</div>
-          <h2 className="mb-[30px] mt-[7px] text-[clamp(2rem,5vw,3rem)] font-bold leading-[1.1] tracking-[-0.04em]">
-            Pro Roster
-          </h2>
-          <p className="-mt-4 mb-[30px] max-w-[640px] text-muted-foreground">
-            Meet the players representing AGONY. Player profiles will be added as the roster is
-            announced.
-          </p>
-          <div className="bg-empty rounded-[14px] border border-dashed border-brand-soft/30 px-5 py-[42px] text-center">
-            <div className="text-[1.7rem] text-brand-soft">✦</div>
-            <h3 className="mb-1 mt-2 text-[1.1rem] font-bold">Roster announcements coming soon</h3>
-            <p className="text-[0.92rem] text-muted-foreground">
-              Stay connected on Discord and socials for team updates.
-            </p>
-          </div>
-        </section>
-
-        <section id="staff" className={`${WRAP} py-[65px] md:py-[82px]`}>
-          <div className={KICKER}>Meet the team</div>
-          <h2 className="mb-[30px] mt-[7px] text-[clamp(2rem,5vw,3rem)] font-bold leading-[1.1] tracking-[-0.04em]">
-            Founders &amp; Main Staff
-          </h2>
-          <div className="grid grid-cols-1 gap-[18px] md:grid-cols-3">
-            {STAFF.map((member) => (
-              <article
-                key={member.name}
-                className="bg-panel flex items-center gap-[18px] rounded-[13px] border border-border p-6 transition hover:-translate-y-1 hover:border-brand-soft/55 hover:shadow-[0_12px_35px_oklch(0_0_0/0.22)] md:block"
-              >
-                <img
-                  src={logoAsset.url}
-                  alt=""
-                  width={76}
-                  height={76}
-                  loading="lazy"
-                  className="size-[68px] shrink-0 rounded-[15px] border border-brand-soft/25 object-cover md:mb-[18px] md:size-[76px]"
-                />
-                <div className="min-w-0">
-                  <div className="text-[0.68rem] font-black uppercase tracking-[0.16em] text-brand-soft">
-                    {member.role}
-                  </div>
-                  <h3 className="mt-[5px] text-[1.05rem] font-bold md:text-[1.16rem]">
-                    {member.name}
-                  </h3>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section aria-label="Team banner" className={WRAP}>
-          <div className="bg-banner mt-3 overflow-hidden rounded-2xl border border-border text-center">
-            <img
-              src={bannerAsset.url}
-              alt="AGONYHQ team banner, est. 2026"
-              width={1080}
-              height={360}
-              loading="lazy"
-              className="aspect-[3/1] w-full border-b border-border object-cover"
-            />
-            <div className="px-[18px] py-[30px] md:px-6 md:py-[38px]">
-              <div className={KICKER}>The squad</div>
-              <h2 className="my-1 text-[clamp(1.8rem,5vw,3rem)] font-bold tracking-[0.04em]">
-                ONE TEAM. ONE MISSION.
-              </h2>
-              <p className="mb-5 text-muted-foreground">
-                Follow TEAM AGONY and be part of the journey.
-              </p>
-              <a className={CTA} href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
-                Join AGONY Discord
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer
-        id="community"
-        className="bg-footer border-t border-border pb-[30px] pt-[66px] text-center"
-      >
-        <div className={WRAP}>
-          <img
-            src={logoAsset.url}
-            alt="AGONY logo"
-            width={58}
-            height={58}
-            loading="lazy"
-            className="mx-auto size-[58px] rounded-[14px] border border-border object-cover"
-          />
-          <h2 className="mb-0.5 mt-3 text-[1.3rem] font-bold tracking-[0.22em]">JOIN THE AGONY</h2>
-          <div className="text-[0.72rem] font-extrabold uppercase tracking-[0.3em] text-brand-soft">
-            Follow our socials
-          </div>
-          <div className="my-6 flex flex-wrap justify-center gap-[11px]">
-            {SOCIALS.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="grid size-11 place-items-center rounded-full border border-border text-nav-foreground transition hover:-translate-y-0.5 hover:border-primary hover:bg-primary/15 hover:text-foreground"
-              >
-                <svg viewBox="0 0 24 24" className="size-[19px] fill-current" aria-hidden>
-                  {social.paths.map((d) => (
-                    <path key={d} d={d} />
-                  ))}
-                </svg>
-              </a>
-            ))}
-          </div>
-          <div className="mt-8 text-xs text-faint">© 2026 TEAM AGONY. All rights reserved.</div>
-          <div className="mt-1 text-[0.78rem] text-subtle">teamagony.com</div>
-        </div>
-      </footer>
-    </div>
-  );
-}
-
-    </div>
-  );
-}
+print("Created:", zip_path)
+print("Homepage:", out / "index.html")
+print("Logo dimensions:", Image.open(logo_path).size)
+print("Banner dimensions:", Image.open(banner_path).size)
