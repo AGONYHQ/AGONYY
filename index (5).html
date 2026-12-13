@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090610">
+  <meta name="description" content="AGONYHQ — Fortnite esports. One team, one mission. Meet the team and join the community.">
+  <meta property="og:title" content="AGONYHQ | Fortnite Esports">
+  <meta property="og:description" content="One team. One mission. Welcome to AGONYHQ.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="banner.webp">
+  <link rel="icon" type="image/webp" href="logo.webp">
+  <title>AGONYHQ | Fortnite Esports</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090610;
+      --bg-soft: #100b1a;
+      --panel: #151020;
+      --panel-light: #1d152b;
+      --line: rgba(211, 190, 255, .13);
+      --line-strong: rgba(190, 145, 255, .32);
+      --purple: #b58aff;
+      --purple-bright: #d0b2ff;
+      --purple-deep: #7436d2;
+      --text: #f8f5ff;
+      --muted: #aca2bd;
+      --max: 1160px;
+      --radius: 20px;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .34);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(128, 65, 208, .20), transparent 42rem),
+        radial-gradient(ellipse at 100% 55%, rgba(83, 35, 142, .10), transparent 32rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .skip-link {
+      position: fixed; z-index: 100; top: 10px; left: 10px; padding: 10px 14px;
+      color: #150d20; background: white; border-radius: 8px; transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background: rgba(9, 6, 16, .82);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 45px; height: 45px; flex: 0 0 auto; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.62); border-radius: 13px; background: #f4efff;
+      box-shadow: 0 0 24px rgba(153, 91, 255, .20);
+    }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-name { font-size: .98rem; font-weight: 950; letter-spacing: .19em; white-space: nowrap; }
+    .brand-name span { color: var(--purple-bright); }
+    .desktop-links { display: flex; align-items: center; gap: 30px; color: #c8bfd5; font-size: .9rem; font-weight: 700; }
+    .desktop-links > a:not(.button) { transition: color .2s ease; }
+    .desktop-links > a:not(.button):hover { color: white; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 0 20px; border: 1px solid transparent; border-radius: 10px;
+      color: white; background: linear-gradient(135deg, #a96cff, #6d32c9);
+      box-shadow: 0 9px 28px rgba(116, 54, 210, .28);
+      font-size: .9rem; font-weight: 850; transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 13px 34px rgba(116, 54, 210, .38); }
+    .button:focus-visible, .menu-toggle:focus-visible, a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    .button-outline { border-color: var(--line-strong); background: rgba(255,255,255,.025); box-shadow: none; color: #eee5ff; }
+    .button-outline:hover { background: rgba(169,108,255,.10); box-shadow: none; }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; place-items: center;
+      border: 1px solid var(--line); border-radius: 10px; color: white; background: var(--panel);
+      cursor: pointer;
+    }
+    .menu-toggle svg { width: 21px; height: 21px; }
+    .mobile-menu { display: none; padding: 4px 22px 20px; border-top: 1px solid var(--line); background: rgba(9,6,16,.98); }
+    .mobile-menu.open { display: grid; gap: 4px; }
+    .mobile-menu a { padding: 12px 4px; color: #ded5eb; font-weight: 700; }
+    .mobile-menu .button { margin-top: 8px; text-align: center; }
+
+    /* Hero */
+    .hero { padding: 62px 0 78px; overflow: hidden; }
+    .hero-topline { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 22px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #b88bff; box-shadow: 0 0 15px #a76aff; }
+    .eyebrow { color: var(--purple-bright); font-size: .72rem; font-weight: 900; letter-spacing: .28em; text-transform: uppercase; }
+    .hero-frame {
+      position: relative; isolation: isolate; max-width: 1080px; margin: 0 auto;
+      overflow: hidden; border: 1px solid rgba(218, 197, 255, .42); border-radius: 18px;
+      background: #eee7fa; box-shadow: 0 0 0 7px rgba(172, 119, 255, .035), 0 24px 75px rgba(0,0,0,.38), 0 0 60px rgba(139,77,218,.17);
+    }
+    .hero-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+    .hero-banner { width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; }
+    .hero-content { max-width: 760px; margin: 34px auto 0; text-align: center; }
+    .hero h1 {
+      margin: 0; font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: .98;
+      font-weight: 1000; letter-spacing: -.065em;
+      background: linear-gradient(180deg, #fff 10%, #e8ddfb 52%, #a991c9 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-copy { max-width: 610px; margin: 20px auto 27px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.12rem); }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin-top: 22px; color: #827891; font-size: .75rem; letter-spacing: .10em; text-transform: uppercase; }
+
+    /* Sections */
+    .section { padding: 76px 0; }
+    .section-heading { max-width: 700px; margin-bottom: 30px; }
+    .section-kicker { color: var(--purple); font-size: .72rem; font-weight: 900; letter-spacing: .28em; text-transform: uppercase; }
+    .section-title { margin: 8px 0 10px; font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.08; letter-spacing: -.045em; }
+    .section-desc { max-width: 620px; margin: 0; color: var(--muted); }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .value-card, .staff-card, .roster-panel {
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(31,22,46,.92), rgba(16,11,26,.94));
+      box-shadow: 0 16px 45px rgba(0,0,0,.13);
+    }
+    .value-card { min-height: 190px; padding: 25px; transition: transform .22s ease, border-color .22s ease, background .22s ease; }
+    .value-card:hover, .staff-card:hover { transform: translateY(-5px); border-color: var(--line-strong); background: linear-gradient(145deg, rgba(42,27,64,.96), rgba(17,11,28,.96)); }
+    .value-icon { width: 43px; height: 43px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 12px; color: var(--purple-bright); background: rgba(153, 91, 255, .10); }
+    .value-icon svg { width: 21px; height: 21px; }
+    .value-card h3 { margin: 18px 0 5px; font-size: 1.08rem; }
+    .value-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .roster-section { padding-top: 22px; }
+    .roster-panel { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center; padding: clamp(26px, 5vw, 48px); overflow: hidden; }
+    .roster-panel::before { content: ""; position: absolute; width: 300px; height: 300px; right: -85px; top: -160px; border: 1px solid rgba(181,138,255,.14); border-radius: 50%; box-shadow: 0 0 0 35px rgba(181,138,255,.025), 0 0 0 72px rgba(181,138,255,.02); pointer-events: none; }
+    .roster-copy, .roster-status { position: relative; z-index: 1; }
+    .roster-copy h2 { margin: 7px 0 12px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -.05em; }
+    .roster-copy p { max-width: 480px; margin: 0; color: var(--muted); }
+    .roster-status { justify-self: end; width: min(100%, 310px); padding: 22px; border: 1px solid var(--line-strong); border-radius: 16px; background: rgba(7,5,13,.42); text-align: center; }
+    .status-label { display: inline-flex; align-items: center; gap: 8px; color: var(--purple-bright); font-size: .68rem; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; }
+    .status-label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 12px var(--purple); }
+    .roster-status strong { display: block; margin: 10px 0 3px; font-size: 1.3rem; }
+    .roster-status span:last-child { color: var(--muted); font-size: .85rem; }
+
+    .staff-section { padding-top: 70px; }
+    .staff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .staff-card { display: flex; align-items: center; gap: 17px; min-height: 136px; padding: 22px; transition: transform .22s ease, border-color .22s ease, background .22s ease; }
+    .staff-avatar { width: 62px; height: 62px; flex: 0 0 auto; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.45); border-radius: 16px; background: #f0e9fb; box-shadow: 0 0 28px rgba(148,91,255,.13); }
+    .staff-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .role { color: var(--purple); font-size: .66rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    .staff-card h3 { margin: 4px 0 0; font-size: 1.05rem; line-height: 1.35; }
+
+    /* Community & footer */
+    .community { padding: 34px 0 80px; }
+    .community-panel {
+      position: relative; overflow: hidden; padding: clamp(34px, 6vw, 62px) 24px;
+      border: 1px solid rgba(197, 158, 255, .27); border-radius: 24px; text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(147,83,229,.32), transparent 62%), linear-gradient(125deg, #1d1230, #0e0a17 54%, #1c112c);
+      box-shadow: var(--shadow);
+    }
+    .community-panel::before, .community-panel::after { content: ""; position: absolute; width: 240px; height: 240px; border: 1px solid rgba(205,174,255,.10); border-radius: 50%; pointer-events: none; }
+    .community-panel::before { left: -120px; top: -155px; box-shadow: 0 0 0 28px rgba(205,174,255,.025), 0 0 0 57px rgba(205,174,255,.02); }
+    .community-panel::after { right: -125px; bottom: -170px; box-shadow: 0 0 0 28px rgba(205,174,255,.025), 0 0 0 57px rgba(205,174,255,.02); }
+    .community-panel > * { position: relative; z-index: 1; }
+    .community-logo { width: 64px; height: 64px; margin: 0 auto 16px; border: 1px solid rgba(255,255,255,.55); border-radius: 17px; object-fit: cover; }
+    .community-panel h2 { margin: 0; font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.08; letter-spacing: -.045em; }
+    .community-panel p { margin: 12px auto 23px; max-width: 520px; color: #c2b7d2; }
+    .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .social { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(220,200,255,.19); border-radius: 13px; color: #e6dcf5; background: rgba(255,255,255,.035); transition: transform .2s ease, color .2s ease, border-color .2s ease, background .2s ease; }
+    .social:hover { transform: translateY(-3px); color: white; border-color: var(--purple); background: rgba(153,91,255,.16); }
+    .social svg { width: 18px; height: 18px; fill: currentColor; }
+    .socials-label { margin-top: 26px; color: #aa9dbd; font-size: .7rem; font-weight: 850; letter-spacing: .23em; text-transform: uppercase; }
+    .footer { padding: 24px 0 30px; border-top: 1px solid var(--line); color: #847a91; font-size: .78rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-brand { color: #c8bdd8; font-weight: 900; letter-spacing: .15em; }
+    .back-top { color: var(--purple-bright); font-weight: 750; }
+
+    @media (max-width: 850px) {
+      .desktop-links { gap: 18px; }
+      .staff-grid { grid-template-columns: repeat(2, 1fr); }
+      .roster-panel { grid-template-columns: 1fr; }
+      .roster-status { justify-self: start; width: min(100%, 360px); }
+    }
+    @media (max-width: 680px) {
+      html { scroll-padding-top: 76px; }
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .nav { min-height: 68px; }
+      .desktop-links { display: none; }
+      .menu-toggle { display: grid; }
+      .hero { padding: 38px 0 54px; }
+      .hero-topline { margin-bottom: 16px; }
+      .hero-frame { border-radius: 12px; }
+      .hero-banner { min-height: 118px; object-fit: cover; }
+      .hero-content { margin-top: 28px; }
+      .hero-copy { margin: 15px auto 22px; }
+      .hero-note { font-size: .66rem; }
+      .section { padding: 56px 0; }
+      .values-grid, .staff-grid { grid-template-columns: 1fr; }
+      .value-card { min-height: 0; }
+      .roster-section { padding-top: 0; }
+      .staff-section { padding-top: 44px; }
+      .staff-card { min-height: 108px; }
+      .community { padding: 12px 0 58px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="AGONYHQ home">
+        <span class="brand-mark"><img src="logo.webp" alt=""></span>
+        <span class="brand-name">AGONY<span>HQ</span></span>
+      </a>
+      <nav class="desktop-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#roster">Roster</a>
+        <a href="#staff">Staff</a>
+        <a href="#community">Community</a>
+        <a class="button" href="https://discord.gg/9tCTDyVk6c" target="_blank" rel="noopener noreferrer">Join Discord <span aria-hidden="true">↗</span></a>
+      </nav>
+      <button class="menu-toggle" id="menuButton" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden>
+      <a href="#about">About</a>
+      <a href="#roster">Roster</a>
+      <a href="#staff">Staff</a>
+      <a href="#community">Community</a>
+      <a class="button" href="https://discord.gg/9tCTDyVk6c" target="_blank" rel="noopener noreferrer">Join Discord ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-topline"><span class="status-dot" aria-hidden="true"></span><span class="eyebrow">Fortnite esports · Est. 2026</span></div>
+        <div class="hero-frame"><img class="hero-banner" src="banner.webp" alt="AGONYHQ purple esports banner and emblem" fetchpriority="high"></div>
+        <div class="hero-content">
+          <h1 id="hero-title">ONE TEAM.<br>ONE MISSION.</h1>
+          <p class="hero-copy">Five players. One lobby. We drop, we rotate, we hold the endgame. Welcome to AGONYHQ.</p>
+          <div class="hero-actions">
+            <a class="button" href="#roster">Meet the team <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="https://discord.gg/9tCTDyVk6c" target="_blank" rel="noopener noreferrer">Join the community <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-note">The grind starts here</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-kicker">The AGONY standard</div>
+          <h2 class="section-title" id="about-title">More than a name.<br>A team identity.</h2>
+          <p class="section-desc">Built around competition, teamwork, and the community that backs the squad.</p>
+        </div>
+        <div class="values-grid">
+          <article class="value-card">
+            <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.1 5.3L20 10.5l-5.9 2.2L12 18l-2.1-5.3L4 10.5l5.9-2.2L12 3Z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/></svg></div>
+            <h3>Competitive mindset</h3>
+            <p>Bring focus, keep improving, and show up ready to compete.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>Team first</h3>
+            <p>Trust the squad, communicate clearly, and move as one.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 5.2-8.8 11-8.8 11S3.2 13.8 3.2 8.6A4.6 4.6 0 0 1 12 6.2a4.6 4.6 0 0 1 8.8 2.4Z"/><path d="M7.5 11.5h2l1.2-2.2 1.8 4 1.2-1.8h2.8"/></svg></div>
+            <h3>Community driven</h3>
+            <p>Support the players, connect with the community, and be part of the journey.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section roster-section" id="roster" aria-labelledby="roster-title">
+      <div class="wrap">
+        <div class="roster-panel">
+          <div class="roster-copy">
+            <div class="section-kicker">Fortnite · Player lineup</div>
+            <h2 id="roster-title">The roster<br>is taking shape.</h2>
+            <p>Meet the players representing AGONYHQ. Player profiles and roster announcements will appear here as they are announced.</p>
+          </div>
+          <div class="roster-status">
+            <span class="status-label">Roster updates</span>
+            <strong>Coming soon</strong>
+            <span>Follow our socials to stay in the loop.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section staff-section" id="staff" aria-labelledby="staff-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-kicker">Behind the squad</div>
+          <h2 class="section-title" id="staff-title">Founders &amp; main staff</h2>
+          <p class="section-desc">The people helping lead AGONYHQ forward.</p>
+        </div>
+        <div class="staff-grid">
+          <article class="staff-card">
+            <div class="staff-avatar"><img src="logo.webp" alt="" loading="lazy"></div>
+            <div><div class="role">Founder</div><h3>Vyzno</h3></div>
+          </article>
+          <article class="staff-card">
+            <div class="staff-avatar"><img src="logo.webp" alt="" loading="lazy"></div>
+            <div><div class="role">Founder</div><h3>Alex</h3></div>
+          </article>
+          <article class="staff-card">
+            <div class="staff-avatar"><img src="logo.webp" alt="" loading="lazy"></div>
+            <div><div class="role">Team managers</div><h3>𝚂𝚙𝚒𝚔𝚢𝚢, Apollo, Scar, hwip2</h3></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="community" id="community" aria-labelledby="community-title">
+      <div class="wrap">
+        <div class="community-panel">
+          <img class="community-logo" src="logo.webp" alt="AGONYHQ emblem" loading="lazy">
+          <div class="section-kicker">Be part of it</div>
+          <h2 id="community-title">JOIN THE AGONY.</h2>
+          <p>Follow the team, catch the updates, and connect with the AGONYHQ community.</p>
+          <a class="button" href="https://discord.gg/9tCTDyVk6c" target="_blank" rel="noopener noreferrer">Join AGONY Discord <span aria-hidden="true">↗</span></a>
+          <div class="socials-label">Follow our socials</div>
+          <div class="socials">
+            <a class="social" href="https://discord.gg/9tCTDyVk6c" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24"><path d="M20 5.3A18 18 0 0 0 15.6 4l-.6 1.2a16 16 0 0 0-6 0L8.4 4A18 18 0 0 0 4 5.3 19 19 0 0 0 .7 18a18 18 0 0 0 5.5 2.8l1.1-1.8a11 11 0 0 1-1.8-.9l.4-.3a13 13 0 0 0 12.2 0l.4.3-1.8.9 1.1 1.8a18 18 0 0 0 5.5-2.8A19 19 0 0 0 20 5.3ZM8.3 15.3c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.4 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg></a>
+            <a class="social" href="https://www.youtube.com/@AgonyHQEsports" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.5 15.6V8.4L15.8 12Z"/></svg></a>
+            <a class="social" href="https://tiktok.com/@agonyesports2x" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.5V6.7A4.7 4.7 0 0 1 16.6 2Z"/></svg></a>
+            <a class="social" href="https://x.com/TeamAgony__/" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9Zm-1.3 19.5h2L6.5 3.2H4.3Z"/></svg></a>
+            <a class="social" href="https://www.twitch.tv/agonyhqesports" target="_blank" rel="noopener noreferrer" aria-label="Twitch"><svg viewBox="0 0 24 24"><path d="M6 0 1.7 4.3v15.4h5.2V24l4.3-4.3h3.4L22.3 12V0Zm14.6 11.1-3.4 3.4h-3.4l-3 3v-3H6.9V1.7h13.7Z"/><path d="M11.6 4.7h1.7v5.1h-1.7zm4.7 0H18v5.1h-1.7z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><span class="footer-brand">AGONYHQ</span><span> · © 2026 All rights reserved.</span></div>
+      <a class="back-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      mobileMenu.hidden = true;
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation menu');
+      document.body.classList.remove('menu-open');
+    }
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      if (isOpen) {
+        closeMenu();
+      } else {
+        mobileMenu.hidden = false;
+        mobileMenu.classList.add('open');
+        menuButton.setAttribute('aria-expanded', 'true');
+        menuButton.setAttribute('aria-label', 'Close navigation menu');
+        document.body.classList.add('menu-open');
+      }
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMenu();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 680) closeMenu();
+    });
+  </script>
+</body>
+</html>
