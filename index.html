@@ -155,6 +155,34 @@
     .mobile-nav a { display: block; padding: 12px 4px; border-top: 1px solid var(--line); color: #ddd2ec; font-size: .9rem; font-weight: 700; }
     .mobile-nav .mobile-join { margin-top: 10px; padding-inline: 15px; border: 0; border-radius: 9px; background: linear-gradient(115deg, #b27aff, #7135c8); text-align: center; }
 
+    /* Intro video */
+    .intro-video-section {
+      position: relative;
+      padding: 28px 0 0;
+      background: linear-gradient(180deg, rgba(8,5,15,.96), rgba(8,5,15,.35));
+    }
+    .intro-video-frame {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(220, 193, 255, .28);
+      border-radius: 20px;
+      background: #050309;
+      box-shadow: 0 24px 70px rgba(0,0,0,.42), 0 0 48px rgba(130,71,206,.13);
+    }
+    .intro-video {
+      display: block;
+      width: 100%;
+      max-height: min(68vh, 720px);
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #050309;
+    }
+    @media (max-width: 560px) {
+      .intro-video-section { padding-top: 16px; }
+      .intro-video-frame { border-radius: 13px; }
+      .intro-video { max-height: 55vh; }
+    }
+
     /* Hero */
     .hero { position: relative; isolation: isolate; padding: 76px 0 78px; overflow: hidden; }
     .hero::before {
@@ -434,6 +462,18 @@
     </nav>
   </header>
 
+  <section class="intro-video-section" aria-label="AGONYHQ intro video">
+    <div class="wrap">
+      <div class="intro-video-frame">
+        <video class="intro-video" autoplay muted loop playsinline controls preload="metadata"
+               aria-label="AGONYHQ intro video">
+          <source src="agonyhq-intro.mp4" type="video/mp4">
+          Your browser does not support the video element.
+        </video>
+      </div>
+    </div>
+  </section>
+
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-layout">
@@ -502,11 +542,6 @@
           </article>
           <article class="leader-card reveal">
             <div class="card-meta"><span class="card-index">FOUNDER / 03</span><span class="card-tag">FOUNDING LEADERSHIP</span></div>
-            <div class="leader-main"><div class="avatar"><img src="logo.webp" alt="" data-fallback><span class="avatar-fallback" aria-hidden="true">A</span></div><div><div class="role">Founder</div><h3>Aqua</h3></div></div>
-            <div class="leader-foot"><span>AGONYHQ</span><span>EST. 2026</span></div>
-          </article>
-          <article class="leader-card reveal">
-            <div class="card-meta"><span class="card-index">FOUNDER / 04</span><span class="card-tag">FOUNDING LEADERSHIP</span></div>
             <div class="leader-main"><div class="avatar"><img src="logo.webp" alt="" data-fallback><span class="avatar-fallback" aria-hidden="true">L</span></div><div><div class="role">Founder</div><h3>Lux</h3></div></div>
             <div class="leader-foot"><span>AGONYHQ</span><span>EST. 2026</span></div>
           </article>
@@ -544,11 +579,11 @@
         </article>
         <article class="staff-card reveal">
           <div class="staff-icon"><img src="logo.webp" alt="" data-fallback><span class="staff-fallback" aria-hidden="true">A</span></div>
-          <div><div class="role">Team manager</div><h3>Apollo</h3></div>
+          <div><div class="role">COO</div><h3>Apollo</h3></div>
         </article>
         <article class="staff-card reveal">
           <div class="staff-icon"><img src="logo.webp" alt="" data-fallback><span class="staff-fallback" aria-hidden="true">S</span></div>
-          <div><div class="role">Team manager</div><h3>Scar</h3></div>
+          <div><div class="role">COO</div><h3>Scar</h3></div>
         </article>
       </div>
       <p class="staff-note reveal">AGONYHQ · Founders &amp; main staff</p>
@@ -581,7 +616,7 @@
         <a class="social" href="https://x.com/TeamAgony__/" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9Zm-1.3 19.5h2L6.5 3.2H4.3Z"/></svg></a>
         <a class="social" href="https://www.twitch.tv/agonyhqesports" target="_blank" rel="noopener noreferrer" aria-label="Twitch"><svg viewBox="0 0 24 24"><path d="M6 0 1.7 4.3v15.4h5.2V24l4.3-4.3h3.4L22.3 12V0Zm14.6 11.1-3.4 3.4h-3.4l-3 3v-3H6.9V1.7h13.7Z"/><path d="M11.6 4.7h1.7v5.1h-1.7zm4.7 0H18v5.1h-1.7z"/></svg></a>
       </div>
-      <div class="footer-bottom"><span>© 2026 AGONYHQ. All rights reserved.</span><a href="#top">BACK TO TOP ↑</a></div>
+      <div class="footer-bottom"><span>© 2026 AGONYHQ. MADE BY IXYI.</span><a href="#top">BACK TO TOP ↑</a></div>
     </div>
   </footer>
 
